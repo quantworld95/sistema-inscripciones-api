@@ -1,0 +1,904 @@
+{
+  "info": {
+    "name": "Sistema de Inscripciones API",
+    "description": "Colección completa de endpoints para el sistema de inscripciones universitarias",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Academic Domain",
+      "item": [
+        {
+          "name": "Facultades",
+          "item": [
+            {
+              "name": "Crear Facultad",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo\": \"FICCT\",\n  \"nombre\": \"Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/facultades",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "facultades"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todas las Facultades",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/facultades",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "facultades"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Facultad por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/facultades/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "facultades", "1"]
+                }
+              }
+            },
+            {
+              "name": "Actualizar Facultad",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones - Actualizada\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/facultades/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "facultades", "1"]
+                }
+              }
+            },
+            {
+              "name": "Eliminar Facultad",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/facultades/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "facultades", "1"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Carreras",
+          "item": [
+            {
+              "name": "Crear Carrera",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"Ingeniería Informática\",\n  \"facultadId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/carreras",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "carreras"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todas las Carreras",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/carreras",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "carreras"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Carrera por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/carreras/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "carreras", "1"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Materias",
+          "item": [
+            {
+              "name": "Crear Materia",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"sigla\": \"MAT101\",\n  \"nombre\": \"Cálculo I\",\n  \"semestre\": 1,\n  \"esElectiva\": false,\n  \"planEstudioId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/materias",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "materias"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todas las Materias",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/materias",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "materias"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Materia por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/materias/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "materias", "1"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Materias por Semestre",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/academic/materias/semestre/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "academic", "materias", "semestre", "1"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Students Domain",
+      "item": [
+        {
+          "name": "Crear Estudiante",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registro\": \"202001234\",\n  \"nombre\": \"Juan Pérez García\",\n  \"ci\": \"12345678\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Todos los Estudiantes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Estudiante por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "1"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Estudiante por Registro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/registro/202001234",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "registro", "202001234"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Estudiante",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Carlos Pérez García\",\n  \"ci\": \"12345678\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/students/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Estudiante",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "1"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Historial Académico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/students/1/historial",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "students", "1", "historial"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrollment Domain",
+      "item": [
+        {
+          "name": "Inscripciones",
+          "item": [
+            {
+              "name": "Crear Inscripción",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estudianteId\": 1,\n  \"periodoId\": 1,\n  \"grupoMateriaIds\": [1, 2, 3]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollment/inscripciones",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "enrollment", "inscripciones"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todas las Inscripciones",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollment/inscripciones",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "enrollment", "inscripciones"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Inscripciones por Período",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollment/inscripciones/periodo/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "enrollment", "inscripciones", "periodo", "1"]
+                }
+              }
+            },
+            {
+              "name": "Actualizar Nota",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inscripcionId\": 1,\n  \"grupoMateriaId\": 1,\n  \"nota\": 85.5\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollment/inscripciones/nota",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "enrollment", "inscripciones", "nota"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Grupos de Materias",
+          "item": [
+            {
+              "name": "Crear Grupo de Materia",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombre\": \"A\",\n  \"materiaId\": 1,\n  \"periodoId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollment/grupos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "enrollment", "grupos"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todos los Grupos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollment/grupos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "enrollment", "grupos"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Grupos por Período",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollment/grupos/periodo/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "enrollment", "grupos", "periodo", "1"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Estudiantes en Grupo",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/enrollment/grupos/1/estudiantes",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "enrollment", "grupos", "1", "estudiantes"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scheduling Domain",
+      "item": [
+        {
+          "name": "Períodos Académicos",
+          "item": [
+            {
+              "name": "Crear Período Académico",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo\": \"2025-1\",\n  \"fechaIni\": \"2025-02-01T00:00:00.000Z\",\n  \"fechaFin\": \"2025-06-30T23:59:59.000Z\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/periodos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "periodos"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todos los Períodos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/periodos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "periodos"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Período por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/periodos/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "periodos", "1"]
+                }
+              }
+            },
+            {
+              "name": "Actualizar Período",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fechaFin\": \"2025-07-15T23:59:59.000Z\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/periodos/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "periodos", "1"]
+                }
+              }
+            },
+            {
+              "name": "Eliminar Período",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/periodos/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "periodos", "1"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Horarios",
+          "item": [
+            {
+              "name": "Crear Horario",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"grupoMateriaId\": 1,\n  \"aulaId\": 1,\n  \"dia\": \"LUNES\",\n  \"horaInicio\": \"08:00\",\n  \"horaFinal\": \"10:00\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/horarios",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "horarios"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todos los Horarios",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/horarios",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "horarios"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Horarios por Grupo",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/horarios/grupo/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "horarios", "grupo", "1"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Horarios por Aula",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/horarios/aula/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "horarios", "aula", "1"]
+                }
+              }
+            },
+            {
+              "name": "Eliminar Horario",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/horarios/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "horarios", "1"]
+                }
+              }
+            },
+            {
+              "name": "Verificar Disponibilidad Aula",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/scheduling/disponibilidad/aula?aulaId=1&dia=LUNES&horaInicio=08:00&horaFinal=10:00",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "scheduling", "disponibilidad", "aula"],
+                  "query": [
+                    {
+                      "key": "aulaId",
+                      "value": "1"
+                    },
+                    {
+                      "key": "dia",
+                      "value": "LUNES"
+                    },
+                    {
+                      "key": "horaInicio",
+                      "value": "08:00"
+                    },
+                    {
+                      "key": "horaFinal",
+                      "value": "10:00"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Infrastructure Domain",
+      "item": [
+        {
+          "name": "Módulos",
+          "item": [
+            {
+              "name": "Crear Módulo",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo\": \"A\",\n  \"facultadId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/modulos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "modulos"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todos los Módulos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/modulos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "modulos"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Módulo por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/modulos/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "modulos", "1"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Módulos por Facultad",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/modulos/facultad/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "modulos", "facultad", "1"]
+                }
+              }
+            },
+            {
+              "name": "Actualizar Módulo",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"codigo\": \"A-NUEVO\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/modulos/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "modulos", "1"]
+                }
+              }
+            },
+            {
+              "name": "Eliminar Módulo",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/modulos/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "modulos", "1"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Aulas",
+          "item": [
+            {
+              "name": "Crear Aula",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numero\": \"A-101\",\n  \"moduloId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/aulas",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "aulas"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Todas las Aulas",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/aulas",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "aulas"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Aula por ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/aulas/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "aulas", "1"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Aulas por Módulo",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/aulas/modulo/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "aulas", "modulo", "1"]
+                }
+              }
+            },
+            {
+              "name": "Actualizar Aula",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numero\": \"A-101-RENOVADA\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/aulas/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "aulas", "1"]
+                }
+              }
+            },
+            {
+              "name": "Eliminar Aula",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/aulas/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "aulas", "1"]
+                }
+              }
+            },
+            {
+              "name": "Obtener Aulas Disponibles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/infrastructure/aulas/disponibles?dia=LUNES&horaInicio=08:00&horaFinal=10:00",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "infrastructure", "aulas", "disponibles"],
+                  "query": [
+                    {
+                      "key": "dia",
+                      "value": "LUNES"
+                    },
+                    {
+                      "key": "horaInicio",
+                      "value": "08:00"
+                    },
+                    {
+                      "key": "horaFinal",
+                      "value": "10:00"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

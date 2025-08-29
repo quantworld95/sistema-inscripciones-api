@@ -1,0 +1,211 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+ 
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+
+
+/// ---------- Catálogo Académico ----------
+
+model Facultad {
+  id       Int       @id @default(autoincrement())
+  codigo   String    @unique
+  nombre   String
+
+  carreras Carrera[]
+  modulos  Modulo[]
+}
+
+model Carrera {
+  id         Int           @id @default(autoincrement())
+  nombre     String
+  facultadId Int
+  facultad   Facultad      @relation(fields: [facultadId], references: [id], onDelete: Restrict)
+
+  planes     PlanEstudio[]
+  @@index([facultadId])
+}
+
+model PlanEstudio {
+  id        Int      @id @default(autoincrement())
+  codigo    String   @unique
+  cantSem   Int
+  plan      String?
+
+  carreraId Int
+  carrera   Carrera  @relation(fields: [carreraId], references: [id], onDelete: Restrict)
+
+  materias  Materia[]
+  @@index([carreraId])
+}
+
+model Materia {
+  id          Int            @id @default(autoincrement())
+  sigla       String         @unique
+  nombre      String
+  semestre    Int
+  esElectiva  Boolean        @default(false)
+
+  planEstudioId Int
+  planEstudio   PlanEstudio  @relation(fields: [planEstudioId], references: [id], onDelete: Restrict)
+
+  // Prerrequisitos (auto-relación dirigida vía tabla puente)
+  requisitos   MateriaPrereq[]      @relation("Materia→Requisitos")
+  esRequisitoDe MateriaPrereq[]     @relation("Requisito→Materias")
+
+  grupos      GrupoMateria[]
+  @@index([planEstudioId])
+}
+
+/// Relación dirigida Materia → Materia (prerrequisitos)
+model MateriaPrereq {
+  id           Int     @id @default(autoincrement())
+
+  materiaId    Int
+  materia      Materia @relation("Materia→Requisitos", fields: [materiaId], references: [id], onDelete: Cascade)
+
+  requisitoId  Int
+  requisito    Materia @relation("Requisito→Materias", fields: [requisitoId], references: [id], onDelete: Restrict)
+
+  // Evita duplicados del mismo par
+  @@unique([materiaId, requisitoId])
+  @@index([requisitoId])
+}
+
+/// ---------- Infraestructura (módulo/aula) ----------
+
+model Modulo {
+  id         Int       @id @default(autoincrement())
+  codigo     String
+  facultadId Int
+  facultad   Facultad  @relation(fields: [facultadId], references: [id], onDelete: Restrict)
+
+  aulas      Aula[]
+
+  @@index([facultadId])
+  @@unique([facultadId, codigo]) // código único dentro de la facultad
+}
+
+model Aula {
+  id        Int      @id @default(autoincrement())
+  numero    String
+  moduloId  Int
+  modulo    Modulo   @relation(fields: [moduloId], references: [id], onDelete: Restrict)
+
+  horarios  Horario[]
+
+  @@index([moduloId])
+  @@unique([moduloId, numero]) // mismo número no se repite en el módulo
+}
+
+/// ---------- Períodos e identificación ----------
+
+model PeriodoAcademico {
+  id        Int       @id @default(autoincrement())
+  codigo    String    @unique // p.ej. "2025-1"
+  fechaIni  DateTime
+  fechaFin  DateTime
+
+  inscripciones Inscripcion[]
+  grupos       GrupoMateria[]
+}
+
+model Estudiante {
+  id        Int        @id @default(autoincrement())
+  registro  String     @unique
+  nombre    String
+  ci        String?    @unique
+
+  inscripciones Inscripcion[]
+}
+
+/// ---------- Oferta y cursado ----------
+
+model GrupoMateria {
+  id          Int       @id @default(autoincrement())
+  nombre      String    // p.ej. "A", "B"
+  materiaId   Int
+  materia     Materia   @relation(fields: [materiaId], references: [id], onDelete: Restrict)
+
+  periodoId   Int?
+  periodo     PeriodoAcademico? @relation(fields: [periodoId], references: [id], onDelete: SetNull)
+
+  horarios    Horario[]
+  detalles    InscrGrupoMateria[]
+
+  @@index([materiaId])
+  @@index([periodoId])
+}
+
+enum DiaSemana {
+  LUNES
+  MARTES
+  MIERCOLES
+  JUEVES
+  VIERNES
+  SABADO
+  DOMINGO
+}
+
+model Horario {
+  id               Int       @id @default(autoincrement())
+
+  grupoMateriaId   Int
+  grupoMateria     GrupoMateria @relation(fields: [grupoMateriaId], references: [id], onDelete: Cascade)
+
+  aulaId           Int
+  aula             Aula      @relation(fields: [aulaId], references: [id], onDelete: Restrict)
+
+  dia              DiaSemana
+  horaInicio       DateTime  @db.Time(0)   // Postgres TIME
+  horaFinal        DateTime  @db.Time(0)
+
+  @@index([grupoMateriaId])
+  @@index([aulaId, dia, horaInicio, horaFinal])
+  // Opcional: UNIQUE(grupoMateriaId, dia, horaInicio, horaFinal) para evitar duplicados exactos
+}
+
+/// Encabezado: una inscripción por estudiante y período
+model Inscripcion {
+  id           Int        @id @default(autoincrement())
+  fecha        DateTime   @default(now())
+
+  estudianteId Int
+  estudiante   Estudiante @relation(fields: [estudianteId], references: [id], onDelete: Restrict)
+
+  periodoId    Int
+  periodo      PeriodoAcademico @relation(fields: [periodoId], references: [id], onDelete: Restrict)
+
+  detalles     InscrGrupoMateria[]
+
+  @@unique([estudianteId, periodoId]) // evita más de una inscripción por período
+  @@index([periodoId])
+}
+
+/// Detalle: grupos dentro de la inscripción (con nota)
+model InscrGrupoMateria {
+  id              Int           @id @default(autoincrement())
+
+  inscripcionId   Int
+  inscripcion     Inscripcion   @relation(fields: [inscripcionId], references: [id], onDelete: Cascade)
+
+  grupoMateriaId  Int
+  grupoMateria    GrupoMateria  @relation(fields: [grupoMateriaId], references: [id], onDelete: Restrict)
+
+  nota            Float?
+
+  @@unique([inscripcionId, grupoMateriaId]) // un grupo por inscripción
+  @@index([grupoMateriaId])
+}
